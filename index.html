@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rupee — Personal finance</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#dashboard"><span class="brand-mark">₹</span><span>rupee<span class="dot">.</span></span></a>
+      <p class="side-label">OVERVIEW</p>
+      <nav>
+        <a class="nav-link active" href="#dashboard" data-page="dashboard"><span>⌂</span>Dashboard</a>
+        <a class="nav-link" href="#transactions" data-page="transactions"><span>↕</span>Transactions</a>
+        <a class="nav-link" href="#budgets" data-page="budgets"><span>◒</span>Budgets</a>
+        <a class="nav-link" href="#goals" data-page="goals"><span>◎</span>Goals</a>
+        <p class="side-label second">MANAGE</p>
+        <a class="nav-link" href="#categories" data-page="categories"><span>▦</span>Categories</a>
+        <a class="nav-link" href="#reports" data-page="reports"><span>◔</span>Reports</a>
+      </nav>
+      <div class="sidebar-bottom">
+        <button class="nav-link button-link" id="settingsBtn"><span>⚙</span>Settings</button>
+        <div class="user-chip"><div class="avatar" id="avatar">U</div><div><b id="userName">Your account</b><small>Personal account</small></div><button class="more logout-btn" id="logoutBtn" title="Log out">↪</button></div>
+      </div>
+    </aside>
+    <main>
+      <header class="topbar">
+        <button class="menu-btn" id="menuBtn">☰</button>
+        <div class="greeting"><p id="pageEyebrow">YOUR MONEY, SIMPLIFIED</p><h1 id="pageTitle">Good morning, <span id="greetingName">there</span> <em>✦</em></h1></div>
+        <div class="top-actions"><button class="icon-btn" aria-label="Notifications">♧<i></i></button><button class="period-select" id="rangeBtn">This month <span>⌄</span></button><button class="add-btn" id="openAdd">+ <span>Add transaction</span></button></div>
+      </header>
+
+      <section class="page active-page" id="dashboard">
+        <div class="hero-card"><div><p class="eyebrow">TOTAL BALANCE</p><h2 id="balance">₹0</h2><p class="balance-note"><span class="trend">↗ 12.4%</span> compared to last month</p></div><div class="hero-illustration"><span class="coin one">₹</span><span class="coin two">₹</span><span class="plant">⌁</span><span class="card-shape"></span></div></div>
+        <div class="stat-grid">
+          <article class="stat-card income"><div class="stat-icon">↙</div><div><p>INCOME</p><h3 id="incomeTotal">₹0</h3><small id="incomeChange">No income yet</small></div></article>
+          <article class="stat-card expense"><div class="stat-icon">↗</div><div><p>EXPENSES</p><h3 id="expenseTotal">₹0</h3><small id="expenseChange">No expenses yet</small></div></article>
+          <article class="stat-card savings"><div class="stat-icon">✦</div><div><p>SAVINGS</p><h3 id="savingsTotal">₹0</h3><small>Income less expenses</small></div></article>
+        </div>
+        <div class="dashboard-grid">
+          <article class="panel cashflow"><div class="panel-heading"><div><h2>Cash flow</h2><p>Income and spending this month</p></div><div class="legend"><span><i class="income-dot"></i>Income</span><span><i class="expense-dot"></i>Expenses</span></div></div><div class="chart-wrap"><div class="y-axis"><span>₹60k</span><span>₹40k</span><span>₹20k</span><span>₹0</span></div><svg viewBox="0 0 680 220" preserveAspectRatio="none" aria-label="Cashflow chart"><defs><linearGradient id="incomeGradient" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#8fd7c4" stop-opacity=".42"/><stop offset="1" stop-color="#8fd7c4" stop-opacity="0"/></linearGradient><linearGradient id="expenseGradient" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#ffa589" stop-opacity=".28"/><stop offset="1" stop-color="#ffa589" stop-opacity="0"/></linearGradient></defs><path class="gridline" d="M0 17H680M0 82H680M0 147H680M0 212H680"/><path id="incomeArea" fill="url(#incomeGradient)" d="M0 212 L0 150 L100 130 L200 145 L300 70 L400 104 L500 42 L600 86 L680 55 L680 212Z"/><path id="expenseArea" fill="url(#expenseGradient)" d="M0 212 L0 172 L100 180 L200 133 L300 157 L400 100 L500 136 L600 115 L680 144 L680 212Z"/><path id="incomeLine" class="line income-line" d="M0 150 L100 130 L200 145 L300 70 L400 104 L500 42 L600 86 L680 55"/><path id="expenseLine" class="line expense-line" d="M0 172 L100 180 L200 133 L300 157 L400 100 L500 136 L600 115 L680 144"/></svg><div class="x-axis"><span>1</span><span>5</span><span>10</span><span>15</span><span>20</span><span>25</span><span>30</span></div></div></article>
+          <article class="panel spending"><div class="panel-heading"><div><h2>Spending by category</h2><p>Where your money went</p></div><button class="text-btn">View details</button></div><div class="donut-row"><div class="donut" id="donut"><div><b id="donutTotal">₹0</b><small>spent</small></div></div><ul class="category-legend" id="categoryLegend"></ul></div></article>
+          <article class="panel transactions-panel"><div class="panel-heading"><div><h2>Recent transactions</h2><p>Your latest activity</p></div><button class="text-btn" data-go="transactions">View all</button></div><div class="transaction-list" id="recentTransactions"></div></article>
+          <article class="panel budget-panel"><div class="panel-heading"><div><h2>Monthly budget</h2><p>Keep your spending on track</p></div><button class="text-btn" data-go="budgets">Manage</button></div><div class="budget-number"><b id="budgetLeft">₹0</b><span>remaining of <span id="budgetTotal">₹30,000</span></span></div><div class="progress"><i id="budgetProgress"></i></div><p class="budget-message" id="budgetMessage">Set a budget to start tracking.</p><div class="budget-foot"><span><i class="orange-dot"></i>Spent <b id="budgetSpent">₹0</b></span><span id="budgetPercent">0% used</span></div></article>
+        </div>
+      </section>
+
+      <section class="page" id="transactions"><div class="section-head"><div><p class="eyebrow">MONEY MOVEMENT</p><h2>Transactions</h2></div><button class="add-btn" data-add>+ Add transaction</button></div><div class="panel table-panel"><div class="filters"><label class="search">⌕ <input id="searchTransactions" placeholder="Search transactions" /></label><select id="filterType"><option value="all">All types</option><option value="income">Income</option><option value="expense">Expense</option></select><button class="outline-btn" id="exportBtn">⇩ Export CSV</button></div><div class="table-wrap"><table><thead><tr><th>TRANSACTION</th><th>CATEGORY</th><th>DATE</th><th>METHOD</th><th>AMOUNT</th><th></th></tr></thead><tbody id="transactionTable"></tbody></table></div></div></section>
+      <section class="page" id="budgets"><div class="section-head"><div><p class="eyebrow">SPEND WITH INTENTION</p><h2>Budgets</h2></div><button class="add-btn" id="setBudget">Set monthly budget</button></div><div class="budget-layout"><article class="panel big-budget"><p class="eyebrow">OVERALL MONTHLY BUDGET</p><h2 id="bigBudget">₹30,000</h2><div class="progress large"><i id="bigBudgetProgress"></i></div><div class="split-values"><span>Spent <b id="bigSpent">₹0</b></span><span>Remaining <b id="bigRemaining">₹30,000</b></span></div></article><article class="panel budget-tips"><span class="tip-icon">✦</span><h3>A little goes a long way.</h3><p>Give every rupee a job and make your future self proud.</p></article></div><article class="panel category-budgets"><div class="panel-heading"><div><h2>Category budgets</h2><p>Track the areas that matter to you</p></div></div><div id="categoryBudgetList"></div></article></section>
+      <section class="page" id="goals"><div class="section-head"><div><p class="eyebrow">BUILD YOUR FUTURE</p><h2>Savings goals</h2></div><button class="add-btn" id="addGoal">+ New goal</button></div><div class="goals-grid" id="goalsGrid"></div></section>
+      <section class="page" id="categories"><div class="section-head"><div><p class="eyebrow">MAKE IT YOURS</p><h2>Categories</h2></div><button class="add-btn" id="addCategory">+ New category</button></div><div class="category-cards" id="categoriesGrid"></div></section>
+      <section class="page" id="reports"><div class="section-head"><div><p class="eyebrow">CLEARER DECISIONS</p><h2>Reports</h2><p class="section-note">Your financial snapshot, based on recorded transactions.</p></div><button class="outline-btn" id="reportExport">⇩ Download report</button></div><div class="report-grid"><article class="panel report-item"><span>↗</span><p>Today’s spending</p><h2 id="todaySpending">₹0</h2></article><article class="panel report-item"><span>◒</span><p>This week</p><h2 id="weekSpending">₹0</h2></article><article class="panel report-item"><span>◎</span><p>Top category</p><h2 id="topCategory">—</h2></article></div></section>
+    </main>
+  </div>
+  <div class="modal-backdrop" id="modal"><form class="modal" id="transactionForm"><button type="button" class="close" data-close>×</button><p class="eyebrow">NEW RECORD</p><h2>Add transaction</h2><div class="type-toggle"><label><input type="radio" name="type" value="expense" checked> Expense</label><label><input type="radio" name="type" value="income"> Income</label></div><div class="field-row"><label>Amount<input required name="amount" type="number" min="1" step="0.01" placeholder="0.00" /></label><label>Date<input required name="date" type="date" /></label></div><label>Category<select name="category" id="formCategory" required></select></label><div class="field-row"><label>Payment method<select name="method"><option>UPI</option><option>Cash</option><option>Debit Card</option><option>Credit Card</option><option>Bank Transfer</option></select></label><label>Description<input name="description" placeholder="What was this for?" /></label></div><button class="submit-btn" type="submit">Save transaction</button></form></div>
+  <div class="toast" id="toast">Transaction saved</div>
+  <div class="auth-screen" id="authScreen">
+    <div class="auth-card">
+      <a class="brand auth-brand" href="#"><span class="brand-mark">₹</span><span>rupee<span class="dot">.</span></span></a>
+      <div id="loginPanel"><p class="eyebrow">WELCOME BACK</p><h2>Pick up where you left off.</h2><p class="auth-copy">Sign in to see your private financial dashboard.</p><form id="loginForm"><label>Email<input type="email" name="email" required placeholder="you@example.com" /></label><label>Password<input type="password" name="password" required placeholder="Your password" /></label><button class="submit-btn" type="submit">Log in</button></form><p class="auth-switch">New to Rupee? <button type="button" data-auth="register">Create an account</button></p></div>
+      <div id="registerPanel" hidden><p class="eyebrow">CREATE ACCOUNT</p><h2>Your money, your space.</h2><p class="auth-copy">Create an account to keep your records separate and secure in the cloud.</p><form id="registerForm"><label>Your name<input name="name" required maxlength="40" placeholder="Your name" /></label><label>Email<input type="email" name="email" required placeholder="you@example.com" /></label><label>Password<input type="password" name="password" required minlength="6" placeholder="At least 6 characters" /></label><button class="submit-btn" type="submit">Create account</button></form><p class="auth-switch">Already have an account? <button type="button" data-auth="login">Log in</button></p></div>
+    </div>
+  </div>
+  <style>
+    .greeting h1 span{color:inherit;font-size:inherit}.greeting h1 em{color:#f3b74b;font-size:20px;font-style:normal}.logout-btn{border:0;background:none;cursor:pointer;font-size:16px}.auth-screen{position:fixed;inset:0;z-index:30;background:linear-gradient(135deg,#e4f6ef,#fbf8ee);display:grid;place-items:center;padding:20px}.auth-screen.hidden{display:none}.auth-card{background:#fff;width:min(440px,100%);border:1px solid var(--line);border-radius:18px;padding:34px;box-shadow:0 25px 80px #2c5d4e1c}.auth-brand{padding:0 0 28px}.auth-card h2{font:600 30px 'Playfair Display';line-height:1.15;margin:0 0 10px}.auth-copy{font-size:12px;color:#79827d;line-height:1.6;margin:0 0 23px}.auth-card label{display:block;font-size:10px;font-weight:700;letter-spacing:.4px;color:#66716c;margin-bottom:13px}.auth-card input{width:100%;border:1px solid #e5e6e1;border-radius:7px;height:42px;margin-top:6px;padding:0 11px;font:12px 'DM Sans';outline-color:#78bba8}.auth-card .submit-btn{margin-top:4px}.auth-switch{font-size:12px;color:#7d8681;text-align:center;margin:19px 0 0}.auth-switch button{border:0;background:none;color:#317c6a;font:600 12px 'DM Sans';cursor:pointer;padding:0}.auth-divider{display:flex;align-items:center;gap:10px;color:#9aa19d;font-size:10px;margin:19px 0}.auth-divider:before,.auth-divider:after{content:'';height:1px;background:#ecebe6;flex:1}
+  </style>
+  <script src="supabase-config.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="app.js"></script>
+</body>
+</html>
